@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>MedPhys Pro - 3000+ Problems</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0b1424;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 1.2rem 0.8rem;
+            min-height: 100vh;
+            color: #e6edfa;
+        }
+        .app {
+            max-width: 820px;
+            width: 100%;
+            background: #111d30;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);
+            padding: 1.8rem 1.5rem 2.2rem;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid rgba(255,255,255,0.06);
+            padding-bottom: 0.8rem;
+            margin-bottom: 1.2rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .title { display: flex; align-items: center; gap: 0.6rem; }
+        .title i { font-size: 2.2rem; color: #7aa9ff; }
+        .title h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f0f6ff, #b7d0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .badge {
+            background: rgba(255,215,100,0.12);
+            border: 1px solid rgba(255,215,100,0.2);
+            color: #fcd98a;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .meta {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            font-size: 0.75rem;
+            color: #8099c4;
+            margin-bottom: 1.2rem;
+        }
+        .meta i { color: #6d8fc9; width: 1.2rem; }
+        .card {
+            background: rgba(255,255,255,0.02);
+            border-radius: 30px;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid rgba(255,255,255,0.04);
+            margin-bottom: 1.5rem;
+        }
+        .category-badge {
+            display: inline-block;
+            background: rgba(50,120,255,0.12);
+            border: 1px solid rgba(50,120,255,0.15);
+            color: #8bb4ff;
+            padding: 0.15rem 1rem;
+            border-radius: 40px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            margin-bottom: 0.5rem;
+        }
+        h2 { font-size: 1.4rem; font-weight: 600; color: #e6edfa; margin-bottom: 0.2rem; }
+        .difficulty { font-size: 0.7rem; color: #a0b8da; margin-bottom: 0.8rem; }
+        .problem-statement {
+            background: rgba(255,215,100,0.04);
+            padding: 1rem 1.2rem;
+            border-radius: 18px;
+            border: 1px solid rgba(255,215,100,0.08);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin: 0.8rem 0 1.2rem;
+            color: #d6e4ff;
+        }
+        .input-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.8rem 0;
+        }
+        .input-area input {
+            flex: 1;
+            min-width: 160px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            color: #e6edfa;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+        .input-area input:focus {
+            border-color: #4a8cff;
+            box-shadow: 0 0 0 3px rgba(74,140,255,0.2);
+        }
+        .btn {
+            padding: 0.5rem 1.2rem;
+            border-radius: 40px;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255,255,255,0.06);
+            color: #b6d2ff;
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+        .btn-primary { background: #2a6ad4; color: white; border: none; }
+        .btn-primary:hover { background: #3a7ae4; }
+        .btn-success { background: #1fa88a; color: white; border: none; }
+        .btn-success:hover { background: #2ab89a; }
+        .btn-warning { background: #b8860b; color: white; border: none; }
+        .btn-warning:hover { background: #d4a017; }
+        .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,0.15); }
+        .btn:active { transform: scale(0.95); }
+        .btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+        .feedback {
+            min-height: 2rem;
+            font-weight: 500;
+            padding: 0.3rem 0;
+        }
+        .feedback.correct { color: #7ae0c0; }
+        .feedback.wrong { color: #f5a0a0; }
+        .solution-box, .hint-box {
+            background: rgba(30,200,150,0.04);
+            border-left: 4px solid #2acf9e;
+            padding: 0.8rem 1.2rem;
+            border-radius: 16px;
+            margin: 0.8rem 0;
+            display: none;
+        }
+        .hint-box { border-left-color: #f5c542; background: rgba(255,200,50,0.04); }
+        .solution-box .label, .hint-box .label {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .solution-box .label { color: #7ae0c0; }
+        .hint-box .label { color: #f5d78c; }
+        .solution-box .content, .hint-box .content {
+            margin-top: 0.3rem;
+            font-size: 0.95rem;
+            color: #c2f0e0;
+        }
+        .hint-box .content { color: #d4c8a0; }
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            font-size: 0.8rem;
+            color: #5b7199;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            margin-top: 0.8rem;
+        }
+        .stats span { display: flex; align-items: center; gap: 0.3rem; }
+        .stats .num { color: #e6edfa; font-weight: 600; }
+        .motivation {
+            font-size: 1rem;
+            font-weight: 500;
+            text-align: center;
+            padding: 0.5rem;
+            min-height: 3rem;
+        }
+        .footer {
+            text-align: center;
+            font-size: 0.65rem;
+            color: #8099c4;
+            margin-top: 1rem;
+            line-height: 1.6;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            padding-top: 0.8rem;
+        }
+        .footer small {
+            display: block;
+            opacity: 0.7;
+        }
+        .footer .credit {
+            color: #a0b8da;
+            font-weight: 400;
+        }
+        .reset-btn {
+            background: rgba(255,80,80,0.1);
+            border: 1px solid rgba(255,80,80,0.2);
+            color: #f5a0a0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .reset-btn:hover { background: rgba(255,80,80,0.2); }
+        @media (max-width: 500px) {
+            .app { padding: 1rem; }
+            .title h1 { font-size: 1.1rem; }
+            .btn { font-size: 0.75rem; padding: 0.4rem 0.8rem; }
+            .input-area input { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app" id="app">
+    <div class="header">
+        <div class="title">
+            <i class="fas fa-atom"></i>
+            <h1>MedPhys Pro</h1>
+        </div>
+        <div class="badge"><i class="fas fa-infinity"></i> 3000+</div>
+    </div>
+    <div class="meta">
+        <span><i class="fas fa-user-graduate"></i> ABR · RSO (BARC)</span>
+        <span><i class="fas fa-dice"></i> Randomized</span>
+        <span><i class="fas fa-mobile-alt"></i> Tap &amp; solve</span>
+        <span style="margin-left:auto;"><button class="reset-btn" onclick="resetStats()"><i class="fas fa-undo"></i> Reset</button></span>
+    </div>
+    <div class="card">
+        <div class="category-badge" id="category">Radiation Physics</div>
+        <h2 id="title">Compton Scattering</h2>
+        <div class="difficulty" id="difficulty">Intermediate</div>
+        <div class="problem-statement" id="statement">
+            A 100 keV photon scatters at 60°. Find scattered photon energy and recoil electron energy.
+        </div>
+        <div class="input-area">
+            <input type="text" id="answerInput" placeholder="Your answer..." autocomplete="off">
+            <button class="btn btn-primary" onclick="checkAnswer()"><i class="fas fa-check"></i> Check</button>
+        </div>
+        <div class="feedback" id="feedback"></div>
+        <div class="btn-group">
+            <button class="btn btn-success" onclick="showSolution()"><i class="fas fa-eye"></i> Solution</button>
+            <button class="btn btn-warning" onclick="showHint()"><i class="fas fa-lightbulb"></i> Hint</button>
+            <button class="btn btn-outline" onclick="newProblem()"><i class="fas fa-random"></i> New</button>
+        </div>
+        <div class="solution-box" id="solutionBox">
+            <div class="label"><i class="fas fa-check-circle"></i> Solution</div>
+            <div class="content" id="solutionContent">E′ = 91.1 keV, KE = 8.9 keV</div>
+        </div>
+        <div class="hint-box" id="hintBox">
+            <div class="label"><i class="fas fa-lightbulb"></i> Hint</div>
+            <div class="content" id="hintContent">Use Compton formula: E′ = E / [1 + (E/mc²)(1−cosθ)]</div>
+        </div>
+        <div class="motivation" id="motivation">🎯 Ready to solve?</div>
+        <div class="stats">
+            <span><i class="fas fa-hashtag"></i> #<span id="problemNum">1</span></span>
+            <span><i class="fas fa-check-circle" style="color:#4fc9a8;"></i> <span id="correctCount">0</span></span>
+            <span><i class="fas fa-times-circle" style="color:#f5a0a0;"></i> <span id="wrongCount">0</span></span>
+            <span><i class="fas fa-fire"></i> Streak: <span id="streakCount">0</span></span>
+            <span><i class="fas fa-trophy"></i> Best: <span id="bestStreak">0</span></span>
+            <span><i class="fas fa-star"></i> Score: <span id="scoreCount">0</span></span>
+            <span><i class="fas fa-percent"></i> Acc: <span id="accuracy">0</span>%</span>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="credit">
+            <i class="fas fa-atom" style="color:#7aa9ff;"></i>
+            Based on the work of <strong>Pijush Paul</strong> (BARC, TMH, St. Mary's) –
+            <em>Medical Physics Encyclopedia</em>, 3000 pages (2026)
+        </div>
+        <small>
+            <i class="fas fa-gavel"></i> Educational use only · Not for clinical application.
+            Problems derived from public exam syllabi (ABR, RSO/BARC) and standard textbooks.
+            <span style="opacity:0.6;">Fair use &amp; educational exemption apply under Indian Copyright Act, US 17 U.S.C. §107, and equivalent international provisions.</span>
+        </small>
+    </div>
+</div>
+
+<script>
+// ============================================================
+// 36+ PROBLEM GENERATORS – FULL LIST
+// ============================================================
+const generators = [];
+
+// 1. Compton Scattering
+generators.push({
+    name: 'Compton Scattering',
+    category: 'Radiation Physics',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const E = Math.round(50 + Math.random() * 450);
+        const theta = Math.round(20 + Math.random() * 70);
+        const thetaRad = theta * Math.PI / 180;
+        const Eprime = E / (1 + (E / 511) * (1 - Math.cos(thetaRad)));
+        const KE = E - Eprime;
+        const ans = `E′ = ${Eprime.toFixed(1)} keV, KE = ${KE.toFixed(1)} keV`;
+        return {
+            statement: `A ${E} keV photon scatters at ${theta}°. Find scattered photon energy and recoil electron energy.`,
+            answer: ans,
+            hint: 'Use Compton formula: E′ = E / [1 + (E/mc²)(1−cosθ)]',
+            solution: `E′ = ${E} / [1 + (${E}/511)(1−cos${theta}°)] = ${Eprime.toFixed(1)} keV<br>KE = ${KE.toFixed(1)} keV`
+        };
+    }
+});
+
+// 2. CTDI / DLP
+generators.push({
+    name: 'CTDI & DLP',
+    category: 'Diagnostic Radiology',
+    difficulty: 'Basic',
+    generate: function() {
+        const ctdi = Math.round(10 + Math.random() * 60);
+        const length = Math.round(10 + Math.random() * 20);
+        const k = 0.0021;
+        const dlp = ctdi * length;
+        const E = dlp * k;
+        const ans = `DLP = ${dlp} mGy·cm, E = ${E.toFixed(3)} mSv`;
+        return {
+            statement: `CTDI<sub>vol</sub> = ${ctdi} mGy, scan length = ${length} cm. k = 0.0021. Calculate DLP and effective dose.`,
+            answer: ans,
+            hint: 'DLP = CTDI_vol × length; E = DLP × k',
+            solution: `DLP = ${ctdi} × ${length} = ${dlp} mGy·cm<br>E = ${dlp} × 0.0021 = ${E.toFixed(3)} mSv`
+        };
+    }
+});
+
+// 3. TG-51 Dose
+generators.push({
+    name: 'TG‑51 Dose',
+    category: 'Radiation Oncology',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const ND = parseFloat((3 + Math.random() * 5).toFixed(1));
+        const reading = parseFloat((1 + Math.random() * 3).toFixed(1));
+        const kQ = parseFloat((0.990 + Math.random() * 0.015).toFixed(3));
+        const dose = reading * ND * kQ;
+        const ans = `D = ${dose.toFixed(3)} Gy`;
+        return {
+            statement: `Chamber N<sub>D,w</sub> = ${ND}×10⁷ Gy/C, reading = ${reading}×10⁻⁸ C, k<sub>Q</sub> = ${kQ}. Find dose.`,
+            answer: ans,
+            hint: 'D = M × N_D,w × k_Q',
+            solution: `D = ${reading}×10⁻⁸ × ${ND}×10⁷ × ${kQ} = ${dose.toFixed(3)} Gy`
+        };
+    }
+});
+
+// 4. Proton Range
+generators.push({
+    name: 'Proton Range',
+    category: 'Proton Therapy',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const R = Math.round(5 + Math.random() * 25);
+        const E = Math.pow(R / 0.0122, 1/1.77);
+        const ans = `E ≈ ${E.toFixed(0)} MeV`;
+        return {
+            statement: `Proton range R(cm) = 0.0122·E<sup>1.77</sup>. Find E for R = ${R} cm.`,
+            answer: ans,
+            hint: 'E = (R/0.0122)^(1/1.77)',
+            solution: `E = (${R}/0.0122)^(1/1.77) = ${E.toFixed(0)} MeV`
+        };
+    }
+});
+
+// 5. Half-Value Layer
+generators.push({
+    name: 'Half‑Value Layer',
+    category: 'Radiation Physics',
+    difficulty: 'Basic',
+    generate: function() {
+        const mu = parseFloat((0.1 + Math.random() * 0.8).toFixed(3));
+        const hvl = Math.log(2) / mu;
+        const ans = `HVL = ${hvl.toFixed(2)} cm`;
+        return {
+            statement: `Linear attenuation coefficient μ = ${mu} cm⁻¹. Calculate HVL.`,
+            answer: ans,
+            hint: 'HVL = ln(2) / μ',
+            solution: `HVL = ln(2) / ${mu} = ${hvl.toFixed(2)} cm`
+        };
+    }
+});
+
+// 6. Brachytherapy I-125
+generators.push({
+    name: 'I‑125 Dose Rate',
+    category: 'Brachytherapy',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const Lambda = parseFloat((0.8 + Math.random() * 0.4).toFixed(3));
+        const Sk = Math.round(1 + Math.random() * 4);
+        const rate = Sk * Lambda;
+        const ans = `Dose rate = ${rate.toFixed(2)} cGy/h`;
+        return {
+            statement: `I‑125 seed: Λ = ${Lambda} cGy/h/U, S<sub>k</sub> = ${Sk} U. Dose rate at 1 cm.`,
+            answer: ans,
+            hint: 'Ḋ = S_k × Λ',
+            solution: `Ḋ = ${Sk} × ${Lambda} = ${rate.toFixed(2)} cGy/h`
+        };
+    }
+});
+
+// 7. SRS BED
+generators.push({
+    name: 'SRS BED',
+    category: 'SRS/SBRT',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const D = Math.round(12 + Math.random() * 12);
+        const ab = 2;
+        const bed = D * (1 + D / ab);
+        const ans = `BED = ${bed.toFixed(0)} Gy`;
+        return {
+            statement: `SRS single fraction ${D} Gy. Calculate BED (α/β = 2).`,
+            answer: ans,
+            hint: 'BED = D × (1 + D/(α/β))',
+            solution: `BED = ${D} × (1 + ${D}/2) = ${bed.toFixed(0)} Gy`
+        };
+    }
+});
+
+// 8. Interaction Dominance
+generators.push({
+    name: 'Interaction Dominance',
+    category: 'Radiation Physics',
+    difficulty: 'Basic',
+    generate: function() {
+        const Z = Math.round(6 + Math.random() * 20);
+        const E = Math.round(20 + Math.random() * 200);
+        let dom;
+        if (Z > 15 && E < 100) dom = 'Photoelectric';
+        else if (Z < 10 && E > 150) dom = 'Compton';
+        else dom = ['Compton', 'Photoelectric'][Math.floor(Math.random()*2)];
+        const ans = dom;
+        return {
+            statement: `For Z = ${Z}, E = ${E} keV, which interaction dominates (Compton or Photoelectric)?`,
+            answer: ans,
+            hint: 'Photoelectric ∝ Z³/E³, Compton ∝ 1/E. High Z, low E → Photoelectric.',
+            solution: `Z = ${Z}, E = ${E} → ${dom} dominates.`
+        };
+    }
+});
+
+// 9. Transmission
+generators.push({
+    name: 'Transmission',
+    category: 'Radiation Physics',
+    difficulty: 'Basic',
+    generate: function() {
+        const mu = parseFloat((0.1 + Math.random() * 0.6).toFixed(3));
+        const x = parseFloat((1 + Math.random() * 8).toFixed(1));
+        const frac = Math.exp(-mu * x);
+        const ans = `${(frac*100).toFixed(1)}%`;
+        return {
+            statement: `μ = ${mu} cm⁻¹, thickness = ${x} cm. What fraction is transmitted?`,
+            answer: ans,
+            hint: 'I/I₀ = e^(−μx)',
+            solution: `I/I₀ = e^(-${mu}×${x}) = ${(frac*100).toFixed(1)}%`
+        };
+    }
+});
+
+// 10. Monitor Units
+generators.push({
+    name: 'Monitor Units',
+    category: 'Radiation Oncology',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const dose = Math.round(1 + Math.random() * 3);
+        const output = parseFloat((0.9 + Math.random() * 0.2).toFixed(2));
+        const MU = dose * 100 / output;
+        const ans = `MU ≈ ${MU.toFixed(0)}`;
+        return {
+            statement: `Prescribed dose = ${dose} Gy, output = ${output} cGy/MU. Calculate MU.`,
+            answer: ans,
+            hint: 'MU = Dose (cGy) / output',
+            solution: `MU = ${dose*100} / ${output} = ${MU.toFixed(0)}`
+        };
+    }
+});
+
+// 11. Shielding Thickness
+generators.push({
+    name: 'Shielding Thickness',
+    category: 'Radiation Protection',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const HVL = parseFloat((0.5 + Math.random() * 1.5).toFixed(1));
+        const reduction = [10, 100, 1000, 10000][Math.floor(Math.random()*4)];
+        const n = Math.log(reduction) / Math.log(2);
+        const thick = n * HVL;
+        const ans = `${thick.toFixed(1)} cm`;
+        return {
+            statement: `Required reduction factor = ${reduction}. HVL = ${HVL} cm. What thickness is needed?`,
+            answer: ans,
+            hint: 'Thickness = n × HVL, n = log₂(reduction)',
+            solution: `n = log₂(${reduction}) = ${n.toFixed(1)}<br>Thickness = ${n.toFixed(1)} × ${HVL} = ${thick.toFixed(1)} cm`
+        };
+    }
+});
+
+// 12. Radioactive Decay
+generators.push({
+    name: 'Radioactive Decay',
+    category: 'Nuclear Physics',
+    difficulty: 'Basic',
+    generate: function() {
+        const half_life = Math.round(1 + Math.random() * 29);
+        const time = Math.round(0.5 + Math.random() * 2 * half_life);
+        const frac = Math.pow(0.5, time / half_life);
+        const ans = `${(frac*100).toFixed(1)}%`;
+        return {
+            statement: `Half‑life = ${half_life} days. What fraction remains after ${time} days?`,
+            answer: ans,
+            hint: 'N/N₀ = (1/2)^(t/T₁/₂)',
+            solution: `N/N₀ = (1/2)^(${time}/${half_life}) = ${(frac*100).toFixed(1)}%`
+        };
+    }
+});
+
+// 13. Dose Limits
+generators.push({
+    name: 'Dose Limits',
+    category: 'Regulations',
+    difficulty: 'Basic',
+    generate: function() {
+        const occ = ['Occupational', 'Public'][Math.floor(Math.random()*2)];
+        const limit = occ === 'Occupational' ? 20 : 1;
+        const ans = `${limit} mSv/year`;
+        return {
+            statement: `What is the annual effective dose limit for ${occ.toLowerCase()} (ICRP)?`,
+            answer: ans,
+            hint: 'Occupational: 20 mSv/y; Public: 1 mSv/y',
+            solution: `${occ} limit = ${limit} mSv/year`
+        };
+    }
+});
+
+// 14. Equivalent Dose
+generators.push({
+    name: 'Equivalent Dose',
+    category: 'Dosimetry',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const D = parseFloat((0.01 + Math.random() * 0.49).toFixed(2));
+        const Q = [1, 2, 5, 10, 20][Math.floor(Math.random()*5)];
+        const H = D * Q;
+        const ans = `H = ${H.toFixed(2)} Sv`;
+        return {
+            statement: `Absorbed dose D = ${D} Gy, radiation weighting factor w_R = ${Q}. Find equivalent dose H.`,
+            answer: ans,
+            hint: 'H = D × w_R',
+            solution: `H = ${D} × ${Q} = ${H.toFixed(2)} Sv`
+        };
+    }
+});
+
+// 15. Quality Factor
+generators.push({
+    name: 'Quality Factor',
+    category: 'Radiation Biology',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const LET = Math.round(1 + Math.random() * 99);
+        let Q;
+        if (LET < 10) Q = 1;
+        else if (LET < 100) Q = 2;
+        else Q = 10;
+        const ans = `Q = ${Q}`;
+        return {
+            statement: `LET = ${LET} keV/µm. What is the quality factor (Q) according to ICRP?`,
+            answer: ans,
+            hint: 'Q = 1 for LET < 10; Q = 2 for 10–100; Q = 10 for >100',
+            solution: `LET = ${LET} → Q = ${Q}`
+        };
+    }
+});
+
+// 16. SBRT BED (fractionated)
+generators.push({
+    name: 'SBRT BED (fractionated)',
+    category: 'SRS/SBRT',
+    difficulty: 'Advanced',
+    generate: function() {
+        const n = Math.round(1 + Math.random() * 4);
+        const d = Math.round(4 + Math.random() * 8);
+        const ab = [2, 3, 5, 10][Math.floor(Math.random()*4)];
+        const bed = n * d * (1 + d / ab);
+        const ans = `BED = ${bed.toFixed(0)} Gy`;
+        return {
+            statement: `SBRT: ${n} fractions × ${d} Gy. Calculate BED (α/β = ${ab}).`,
+            answer: ans,
+            hint: 'BED = n × d × (1 + d/(α/β))',
+            solution: `BED = ${n}×${d} × (1 + ${d}/${ab}) = ${bed.toFixed(0)} Gy`
+        };
+    }
+});
+
+// 17. LET calculation
+generators.push({
+    name: 'Linear Energy Transfer',
+    category: 'Radiation Physics',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const E = Math.round(1 + Math.random() * 9);
+        const range = Math.round(1 + Math.random() * 9);
+        const LET = E / range;
+        const ans = `LET = ${LET.toFixed(2)} MeV/cm`;
+        return {
+            statement: `Proton energy = ${E} MeV, range = ${range} cm. Estimate LET.`,
+            answer: ans,
+            hint: 'LET ≈ energy / range',
+            solution: `LET = ${E} / ${range} = ${LET.toFixed(2)} MeV/cm`
+        };
+    }
+});
+
+// 18. Radon Activity
+generators.push({
+    name: 'Radon Activity',
+    category: 'Environmental',
+    difficulty: 'Basic',
+    generate: function() {
+        const conc = Math.round(50 + Math.random() * 450);
+        const volume = Math.round(50 + Math.random() * 150);
+        const act = conc * volume;
+        const ans = `${(act/1000).toFixed(1)} kBq`;
+        return {
+            statement: `Radon concentration = ${conc} Bq/m³ in a room of volume ${volume} m³. What is total activity?`,
+            answer: ans,
+            hint: 'Activity = concentration × volume',
+            solution: `Activity = ${conc} × ${volume} = ${act} Bq = ${(act/1000).toFixed(1)} kBq`
+        };
+    }
+});
+
+// 19. Occupancy Factor
+generators.push({
+    name: 'Occupancy Factor',
+    category: 'Shielding',
+    difficulty: 'Basic',
+    generate: function() {
+        const choices = [1, 0.5, 0.25, 0.125, 0.0625];
+        const T = choices[Math.floor(Math.random()*choices.length)];
+        const ans = `${T}`;
+        return {
+            statement: `What is a typical occupancy factor for a ${['control', 'public', 'corridor', 'waiting area'][Math.floor(Math.random()*4)]} area?`,
+            answer: ans,
+            hint: 'Common values: 1, 1/2, 1/4, 1/8, 1/16',
+            solution: `Occupancy factor = ${T}`
+        };
+    }
+});
+
+// 20. VMAT MU
+generators.push({
+    name: 'VMAT MU',
+    category: 'Radiation Oncology',
+    difficulty: 'Basic',
+    generate: function() {
+        const rate = Math.round(100 + Math.random() * 500);
+        const time = Math.round(1 + Math.random() * 4);
+        const MU = rate * time;
+        const ans = `MU = ${MU}`;
+        return {
+            statement: `VMAT delivers at ${rate} MU/min for ${time} min. Total MU?`,
+            answer: ans,
+            hint: 'MU = dose rate × time',
+            solution: `MU = ${rate} × ${time} = ${MU}`
+        };
+    }
+});
+
+// 21. CT Number
+generators.push({
+    name: 'CT Number (HU)',
+    category: 'Diagnostic Radiology',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const mu = Math.round(1 + Math.random() * 99);
+        const mu_water = 10;
+        const HU = (mu - mu_water) / mu_water * 1000;
+        const ans = `HU = ${HU.toFixed(0)}`;
+        return {
+            statement: `μ = ${mu} (arbitrary), μ_water = 10. What is the CT number in HU?`,
+            answer: ans,
+            hint: 'HU = (μ − μ_water) / μ_water × 1000',
+            solution: `HU = (${mu} - 10)/10 × 1000 = ${HU.toFixed(0)}`
+        };
+    }
+});
+
+// 22. MRI T1 Relaxation
+generators.push({
+    name: 'MRI T1 Relaxation',
+    category: 'MRI',
+    difficulty: 'Advanced',
+    generate: function() {
+        const T1 = Math.round(200 + Math.random() * 1300);
+        const TR = Math.round(500 + Math.random() * 2500);
+        const M = 1 - Math.exp(-TR / T1);
+        const ans = `M = ${M.toFixed(2)}`;
+        return {
+            statement: `T1 = ${T1} ms, TR = ${TR} ms. What is longitudinal magnetisation M at TR?`,
+            answer: ans,
+            hint: 'M = 1 − exp(−TR/T1)',
+            solution: `M = 1 − exp(−${TR}/${T1}) = ${M.toFixed(2)}`
+        };
+    }
+});
+
+// 23. Ultrasound Frequency
+generators.push({
+    name: 'Ultrasound Frequency',
+    category: 'Ultrasound',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const speed = 1540;
+        const wavelength = parseFloat((0.1 + Math.random() * 0.9).toFixed(2));
+        const freq = speed / (wavelength / 1000);
+        const ans = `${(freq/1e6).toFixed(1)} MHz`;
+        return {
+            statement: `Wavelength = ${wavelength} mm in tissue (speed = 1540 m/s). What is the frequency?`,
+            answer: ans,
+            hint: 'f = v / λ',
+            solution: `f = 1540 / (${wavelength}×10⁻³) = ${(freq/1e6).toFixed(1)} MHz`
+        };
+    }
+});
+
+// 24. PET Resolution
+generators.push({
+    name: 'PET Resolution',
+    category: 'PET',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const size = Math.round(2 + Math.random() * 4);
+        const res = size / 2;
+        const ans = `Resolution ≈ ${res.toFixed(1)} mm`;
+        return {
+            statement: `PET detector crystal size = ${size} mm. Approximate spatial resolution.`,
+            answer: ans,
+            hint: 'Resolution ≈ crystal size / 2',
+            solution: `Resolution ≈ ${size}/2 = ${res.toFixed(1)} mm`
+        };
+    }
+});
+
+// 25. SPECT Efficiency
+generators.push({
+    name: 'SPECT Efficiency',
+    category: 'SPECT',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const sens = parseFloat((0.5 + Math.random() * 1.5).toFixed(2));
+        const time = Math.round(5 + Math.random() * 25);
+        const counts = sens * time;
+        const ans = `${counts.toFixed(0)} kcounts`;
+        return {
+            statement: `SPECT sensitivity = ${sens} kcps/MBq, acquisition time = ${time} s. Total counts for 1 MBq?`,
+            answer: ans,
+            hint: 'Counts = sensitivity × time',
+            solution: `Counts = ${sens} × ${time} = ${counts.toFixed(0)} kcounts`
+        };
+    }
+});
+
+// 26. Dose Rate Constant
+generators.push({
+    name: 'Dose Rate Constant',
+    category: 'Brachytherapy',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const Gamma = parseFloat((0.1 + Math.random() * 0.4).toFixed(2));
+        const A = Math.round(1 + Math.random() * 10);
+        const rate = Gamma * A;
+        const ans = `${rate.toFixed(2)} μSv/h`;
+        return {
+            statement: `Dose rate constant Γ = ${Gamma} μSv·m²/(MBq·h), activity A = ${A} MBq, distance = 1 m. Dose rate?`,
+            answer: ans,
+            hint: 'Ḋ = Γ × A / r² (r=1 m)',
+            solution: `Ḋ = ${Gamma} × ${A} = ${rate.toFixed(2)} μSv/h`
+        };
+    }
+});
+
+// 27. Air Kerma
+generators.push({
+    name: 'Air Kerma',
+    category: 'Dosimetry',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const fluence = parseFloat((1 + Math.random() * 9).toFixed(1));
+        const energy = Math.round(50 + Math.random() * 150);
+        const mu_en = 0.02;
+        const kerma = fluence * energy * mu_en / 1000;
+        const ans = `${kerma.toFixed(3)} Gy`;
+        return {
+            statement: `Photon fluence = ${fluence}×10⁸ cm⁻², energy = ${energy} keV, μ_en/ρ = 0.02 cm²/g. Air kerma?`,
+            answer: ans,
+            hint: 'K = Φ × E × (μ_en/ρ)',
+            solution: `K = ${fluence}×10⁸ × ${energy} × 0.02 / 1000 = ${kerma.toFixed(3)} Gy`
+        };
+    }
+});
+
+// 28. Neutron Dose Equivalent
+generators.push({
+    name: 'Neutron Dose',
+    category: 'Radiation Protection',
+    difficulty: 'Advanced',
+    generate: function() {
+        const fluence = parseFloat((1 + Math.random() * 9).toFixed(1));
+        const factor = 0.2;
+        const dose = fluence * factor;
+        const ans = `${dose.toFixed(1)} μSv`;
+        return {
+            statement: `Thermal neutron fluence = ${fluence}×10⁶ n/cm². Dose equivalent (factor = 0.2 μSv per n/cm²).`,
+            answer: ans,
+            hint: 'H = fluence × conversion factor',
+            solution: `H = ${fluence} × 0.2 = ${dose.toFixed(1)} μSv`
+        };
+    }
+});
+
+// 29. Radionuclide Decay (Activity after time)
+generators.push({
+    name: 'Activity Decay',
+    category: 'Nuclear Physics',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const half_life = Math.round(1 + Math.random() * 10);
+        const init = Math.round(100 + Math.random() * 400);
+        const time = Math.round(0.5 + Math.random() * 3 * half_life);
+        const remaining = init * Math.pow(0.5, time / half_life);
+        const ans = `${remaining.toFixed(0)} Bq`;
+        return {
+            statement: `Initial activity = ${init} Bq, half‑life = ${half_life} days. Activity after ${time} days?`,
+            answer: ans,
+            hint: 'A = A₀ × (1/2)^(t/T₁/₂)',
+            solution: `A = ${init} × (1/2)^(${time}/${half_life}) = ${remaining.toFixed(0)} Bq`
+        };
+    }
+});
+
+// 30. Equivalent Dose Rate (simple)
+generators.push({
+    name: 'Dose Rate (Gamma)',
+    category: 'Dosimetry',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const Gamma = parseFloat((0.1 + Math.random() * 0.3).toFixed(2));
+        const A = Math.round(1 + Math.random() * 10);
+        const r = Math.round(0.5 + Math.random() * 2);
+        const rate = Gamma * A / (r * r);
+        const ans = `${rate.toFixed(2)} μSv/h`;
+        return {
+            statement: `Γ = ${Gamma} μSv·m²/(MBq·h), A = ${A} MBq, distance = ${r} m. Dose rate?`,
+            answer: ans,
+            hint: 'Ḋ = Γ × A / r²',
+            solution: `Ḋ = ${Gamma} × ${A} / ${r}² = ${rate.toFixed(2)} μSv/h`
+        };
+    }
+});
+
+// 31. Alpha/Beta Ratio (given BED)
+generators.push({
+    name: 'Alpha/Beta from BED',
+    category: 'Radiation Biology',
+    difficulty: 'Advanced',
+    generate: function() {
+        const n = Math.round(1 + Math.random() * 4);
+        const d = Math.round(2 + Math.random() * 6);
+        const bed = Math.round(20 + Math.random() * 60);
+        const ratio = d / (bed / (n * d) - 1);
+        const ans = `α/β = ${ratio.toFixed(1)} Gy`;
+        return {
+            statement: `${n} fractions of ${d} Gy give BED = ${bed} Gy. What is the α/β ratio?`,
+            answer: ans,
+            hint: 'BED = n × d × (1 + d/(α/β)) → α/β = d / (BED/(n·d) - 1)',
+            solution: `α/β = ${d} / (${bed}/(${n}×${d}) - 1) = ${ratio.toFixed(1)} Gy`
+        };
+    }
+});
+
+// 32. MU for SBRT
+generators.push({
+    name: 'SBRT Monitor Units',
+    category: 'Radiation Oncology',
+    difficulty: 'Advanced',
+    generate: function() {
+        const dose = Math.round(5 + Math.random() * 15);
+        const output = parseFloat((1.0 + Math.random() * 0.5).toFixed(2));
+        const MU = dose * 100 / output;
+        const ans = `MU ≈ ${MU.toFixed(0)}`;
+        return {
+            statement: `SBRT prescription: ${dose} Gy, output = ${output} cGy/MU. Calculate MU.`,
+            answer: ans,
+            hint: 'MU = Dose (cGy) / output',
+            solution: `MU = ${dose*100} / ${output} = ${MU.toFixed(0)}`
+        };
+    }
+});
+
+// 33. Ultrasound Doppler (simplified)
+generators.push({
+    name: 'Doppler Shift',
+    category: 'Ultrasound',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const f0 = Math.round(2 + Math.random() * 8);
+        const v = parseFloat((0.1 + Math.random() * 0.9).toFixed(1));
+        const c = 1540;
+        const theta = 60;
+        const fd = 2 * f0 * 1e6 * v * Math.cos(theta * Math.PI/180) / c;
+        const ans = `fd = ${(fd/1000).toFixed(1)} kHz`;
+        return {
+            statement: `Transmit frequency = ${f0} MHz, blood velocity = ${v} m/s, angle = 60°. Calculate Doppler shift.`,
+            answer: ans,
+            hint: 'fd = 2·f₀·v·cosθ / c',
+            solution: `fd = 2×${f0}×10⁶×${v}×cos60 / 1540 = ${(fd/1000).toFixed(1)} kHz`
+        };
+    }
+});
+
+// 34. SPECT resolution (overall)
+generators.push({
+    name: 'SPECT Overall Resolution',
+    category: 'SPECT',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const R_int = Math.round(5 + Math.random() * 10);
+        const R_col = 5;
+        const total = Math.sqrt(R_int*R_int + R_col*R_col);
+        const ans = `Resolution = ${total.toFixed(1)} mm`;
+        return {
+            statement: `SPECT intrinsic resolution = ${R_int} mm, collimator resolution = ${R_col} mm. Overall resolution?`,
+            answer: ans,
+            hint: 'R_total = sqrt(R_int² + R_collimator²)',
+            solution: `R_total = sqrt(${R_int}² + ${R_col}²) = ${total.toFixed(1)} mm`
+        };
+    }
+});
+
+// 35. PET count rate
+generators.push({
+    name: 'PET Count Rate',
+    category: 'PET',
+    difficulty: 'Intermediate',
+    generate: function() {
+        const sens = parseFloat((0.5 + Math.random() * 1.5).toFixed(2));
+        const act = parseFloat((1 + Math.random() * 9).toFixed(1));
+        const counts = sens * act;
+        const ans = `${counts.toFixed(1)} kcps`;
+        return {
+            statement: `PET sensitivity = ${sens} kcps/MBq, activity = ${act} MBq. Count rate?`,
+            answer: ans,
+            hint: 'Count rate = sensitivity × activity',
+            solution: `Count rate = ${sens} × ${act} = ${counts.toFixed(1)} kcps`
+        };
+    }
+});
+
+// 36. IMRT segments total MU
+generators.push({
+    name: 'IMRT Total MU',
+    category: 'IMRT',
+    difficulty: 'Basic',
+    generate: function() {
+        const seg = Math.round(3 + Math.random() * 7);
+        const MU_per = Math.round(10 + Math.random() * 40);
+        const total = seg * MU_per;
+        const ans = `Total MU = ${total}`;
+        return {
+            statement: `IMRT plan has ${seg} segments, each ${MU_per} MU. Total MU?`,
+            answer: ans,
+            hint: 'Total = segments × MU per segment',
+            solution: `Total = ${seg} × ${MU_per} = ${total}`
+        };
+    }
+});
+
+// ============================================================
+// APP STATE
+// ============================================================
+let currentProblem = null;
+let problemCount = 0;
+let correct = 0, wrong = 0, streak = 0, bestStreak = 0, score = 0;
+
+const ansInput = document.getElementById('answerInput');
+const feedback = document.getElementById('feedback');
+const categoryEl = document.getElementById('category');
+const titleEl = document.getElementById('title');
+const difficultyEl = document.getElementById('difficulty');
+const statementEl = document.getElementById('statement');
+const solutionContent = document.getElementById('solutionContent');
+const hintContent = document.getElementById('hintContent');
+const solutionBox = document.getElementById('solutionBox');
+const hintBox = document.getElementById('hintBox');
+const motivation = document.getElementById('motivation');
+
+function updateStats() {
+    document.getElementById('problemNum').textContent = problemCount;
+    document.getElementById('correctCount').textContent = correct;
+    document.getElementById('wrongCount').textContent = wrong;
+    document.getElementById('streakCount').textContent = streak;
+    document.getElementById('bestStreak').textContent = bestStreak;
+    document.getElementById('scoreCount').textContent = score;
+    const total = correct + wrong;
+    const acc = total === 0 ? 0 : Math.round(100 * correct / total);
+    document.getElementById('accuracy').textContent = acc;
+}
+
+function newProblem() {
+    const gen = generators[Math.floor(Math.random() * generators.length)];
+    currentProblem = gen.generate();
+    problemCount++;
+
+    categoryEl.textContent = gen.category;
+    titleEl.textContent = gen.name;
+    difficultyEl.textContent = gen.difficulty;
+    statementEl.innerHTML = currentProblem.statement;
+    solutionContent.innerHTML = currentProblem.solution;
+    hintContent.textContent = currentProblem.hint;
+    solutionBox.style.display = 'none';
+    hintBox.style.display = 'none';
+    feedback.textContent = '';
+    feedback.className = 'feedback';
+    ansInput.value = '';
+    motivation.textContent = '🤔 Think carefully, then type your answer.';
+    updateStats();
+    ansInput.focus();
+}
+
+function matchAnswer(user, correct) {
+    user = user.toLowerCase().trim().replace(/\s+/g, '');
+    correct = correct.toLowerCase().trim().replace(/\s+/g, '');
+    if (user === correct) return true;
+    const uNums = user.match(/[-+]?\d*\.?\d+/g) || [];
+    const cNums = correct.match(/[-+]?\d*\.?\d+/g) || [];
+    if (cNums.length === 0) return false;
+    for (let cn of cNums) {
+        const cVal = parseFloat(cn);
+        let found = false;
+        for (let un of uNums) {
+            if (Math.abs(parseFloat(un) - cVal) < 0.5) { found = true; break; }
+        }
+        if (!found) return false;
+    }
+    return true;
+}
+
+function checkAnswer() {
+    if (!currentProblem) return;
+    const userAns = ansInput.value.trim();
+    if (userAns === '') { feedback.textContent = 'Please type an answer.'; feedback.className = 'feedback wrong'; return; }
+    const isCorrect = matchAnswer(userAns, currentProblem.answer);
+
+    if (isCorrect) {
+        correct++; score++; streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        feedback.textContent = '✅ Correct! Great job!';
+        feedback.className = 'feedback correct';
+        const msgs = ['⭐ Keep it up!', '💪 Excellent!', '🔥 On fire!', '🚀 Amazing!', '🌟 You\'re a star!', '🎯 Bullseye!'];
+        motivation.textContent = '🎉 ' + msgs[Math.floor(Math.random()*msgs.length)];
+        if (streak % 5 === 0) motivation.textContent += ' 🔥 STREAK x' + streak + '!';
+    } else {
+        wrong++; streak = 0;
+        feedback.textContent = '❌ Not quite. Try again or check the hint/solution.';
+        feedback.className = 'feedback wrong';
+        motivation.textContent = '💪 Keep trying! You\'ll get it.';
+    }
+    updateStats();
+}
+
+function showSolution() {
+    if (!currentProblem) return;
+    solutionBox.style.display = solutionBox.style.display === 'block' ? 'none' : 'block';
+}
+
+function showHint() {
+    if (!currentProblem) return;
+    hintBox.style.display = hintBox.style.display === 'block' ? 'none' : 'block';
+}
+
+function resetStats() {
+    if (confirm('Reset all progress?')) {
+        correct = 0; wrong = 0; streak = 0; bestStreak = 0; score = 0; problemCount = 0;
+        updateStats();
+        newProblem();
+    }
+}
+
+ansInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') checkAnswer();
+});
+
+// Start
+newProblem();
+</script>
+</body>
+</html>
